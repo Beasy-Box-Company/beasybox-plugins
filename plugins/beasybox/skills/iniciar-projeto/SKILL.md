@@ -1,44 +1,47 @@
 ---
 name: iniciar-projeto
-description: Começa um projeto na Beasybox de ponta a ponta — escolhe ou cadastra o cliente, escolhe ou monta o playbook, pergunta o prazo e aplica o playbook ao cliente, criando a entrega e as tarefas. Use quando o consultor pedir para começar, abrir ou montar um projeto, uma consultoria ou uma entrega para um cliente.
+description: Starts a Beasybox project end to end — picks or registers the client, picks or builds the playbook, asks for the deadline and applies the playbook to the client, creating the deliverable and its tasks. Use when the consultant asks to start, open or set up a project, an engagement or a deliverable for a client.
 ---
 
-# Começar um projeto na Beasybox
+# Start a project in Beasybox
 
-Um projeto, na Beasybox, é uma **entrega** num cliente, criada a partir de um **playbook**. Cada
-etapa do playbook vira uma tarefa, com datas contadas para trás a partir do prazo. Este roteiro
-junta as três peças. Nada é gravado sem o sim do consultor.
+In Beasybox, a project is a **deliverable** for a client, created from a **playbook**. Each
+playbook stage becomes a task, with dates counted backwards from the deadline. This script joins
+the three pieces. Nothing is saved without the consultant's yes.
 
-## Quando usar
+Answer in the user's language: their Beasybox profile language when known, otherwise the
+language they write in.
 
-- O consultor pediu para começar, abrir ou montar um projeto, uma consultoria ou uma entrega.
-- Ele acabou de cadastrar um cliente e quer pôr o trabalho em andamento.
+## When to use
 
-## Roteiro
+- The consultant asked to start, open or set up a project, an engagement or a deliverable.
+- They just registered a client and want to get the work going.
 
-1. **O cliente.** Chame `beasybox_list_clients`.
-   - Se o cliente estiver lá, confirme qual é pelo nome e pelo CNPJ.
-   - Se não estiver, siga o roteiro `criar-cliente` e volte para cá com o `client_id`.
-2. **O playbook.** Chame `beasybox_list_playbooks` e sugira os que combinam com o que o consultor
-   descreveu. Para cada um, mostre a área, o ciclo em dias e o número de etapas.
-   - Se ele quiser ver as etapas, chame `beasybox_get_playbook`.
-   - Se nenhum servir, siga o roteiro `criar-playbook` e volte para cá com o `playbook_id`.
-   - Os playbooks da Beasybox (`origem: base`) podem ser aplicados normalmente. Só não se editam
-     por aqui.
-3. **O prazo.** Pergunte ao consultor a data de entrega. A data é **sempre** dele: não sugira
-   uma calculada, não use a data de hoje mais o ciclo, não invente. Se ele disser "daqui a três
-   semanas", converta para `YYYY-MM-DD` e confirme a data com ele.
-4. **O nome.** Proponha `<playbook> · <cliente>` e deixe o consultor trocar.
-5. **Mostre a entrega e espere o sim.**
-   - Mostre o cliente, o playbook, o prazo e o nome.
-   - Mostre a lista de tarefas que vão nascer: uma por etapa, cada uma com o período aproximado
-     dentro do ciclo.
-   - Se o ciclo do playbook não couber até o prazo (por exemplo, ciclo de 30 dias e prazo daqui a
-     10), avise: as primeiras tarefas vão nascer com datas no passado.
-6. **Com o sim, aplique.** Chame `beasybox_apply_playbook` com `client_id`, `playbook_id`,
-   `due_date` e `name`. Cada chamada cria uma entrega nova: não repita.
-7. **Entregue e ofereça o próximo passo.**
-   - Passe ao consultor a `url` da entrega e a lista de tarefas com as datas.
-   - As tarefas nascem como proposta: o consultor as confirma na tela.
-   - Para começar o trabalho, ofereça o roteiro `executar-tarefa` na primeira tarefa, com o
-     `task_id` dela.
+## Script
+
+1. **The client.** Call `beasybox_list_clients`.
+   - If the client is there, confirm which one by name and CNPJ.
+   - If not, follow the `criar-cliente` script and come back here with the `client_id`.
+2. **The playbook.** Call `beasybox_list_playbooks` and suggest the ones that match what the
+   consultant described. For each, show the area, the cycle in days and the number of stages.
+   - If they want to see the stages, call `beasybox_get_playbook`.
+   - If none fits, follow the `criar-playbook` script and come back here with the `playbook_id`.
+   - Beasybox's own playbooks (`origem: base`) can be applied normally. They just can't be
+     edited from here.
+3. **The deadline.** Ask the consultant for the delivery date. The date is **always** theirs: do
+   not suggest a computed one, do not use today plus the cycle, do not make one up. If they say
+   "three weeks from now", convert it to `YYYY-MM-DD` and confirm the date with them.
+4. **The name.** Propose `<playbook> · <client>` and let the consultant change it.
+5. **Show the deliverable and wait for the yes.**
+   - Show the client, the playbook, the deadline and the name.
+   - Show the list of tasks that will be created: one per stage, each with its approximate period
+     within the cycle.
+   - If the playbook cycle does not fit before the deadline (for example, a 30-day cycle and a
+     deadline 10 days away), warn them: the first tasks will be created with dates in the past.
+6. **With the yes, apply.** Call `beasybox_apply_playbook` with `client_id`, `playbook_id`,
+   `due_date` and `name`. Each call creates a new deliverable: do not repeat it.
+7. **Hand over and offer the next step.**
+   - Give the consultant the deliverable's `url` and the list of tasks with their dates.
+   - The tasks are created as a proposal: the consultant confirms them on screen.
+   - To start the work, offer the `executar-tarefa` script on the first task, with its
+     `task_id`.

@@ -1,64 +1,69 @@
 ---
 name: criar-playbook
-description: Monta com o consultor um playbook da Beasybox — o método de um tipo de entrega, com etapas, dias, metodologia, critérios de aceite, erros comuns e a Entrega final — e o grava na biblioteca depois do sim. Use quando o consultor pedir para criar, montar ou escrever um playbook, transformar um trabalho feito em método, ou editar um playbook da casa.
+description: Builds a Beasybox playbook with the consultant — the method of a type of deliverable, with stages, days, methodology, acceptance criteria, common mistakes and the Final deliverable — and saves it to the library after the yes. Use when the consultant asks to create, build or write a playbook, turn finished work into a method, or edit one of the firm's playbooks.
 ---
 
-# Montar um playbook na Beasybox
+# Build a playbook in Beasybox
 
-Um playbook é o **método** de um tipo de entrega, como "Diagnóstico comercial" ou "Estratégia de
-marca". Ele se aplica a vários clientes, e cada aplicação vira uma entrega com uma tarefa por
-etapa. A regra que vale para tudo o que você escrever é esta: **o documento é um caso; o playbook
-é o método.** Nada de um cliente específico entra no playbook: nem nome, nem número, nem pessoa.
+A playbook is the **method** of a type of deliverable, such as "Commercial diagnosis" or "Brand
+strategy". It applies to many clients, and each application becomes a deliverable with one task
+per stage. The rule for everything you write is this: **the document is a case; the playbook is
+the method.** Nothing from a specific client goes into the playbook: no name, no number, no
+person.
 
-## Quando usar
+Talk to the consultant in the user's language: their Beasybox profile language when known,
+otherwise the language they write in. Write the playbook itself in the language the consultant
+uses for it.
 
-- O consultor pediu para criar, montar ou escrever um playbook.
-- Ele quer transformar um trabalho já feito num método repetível.
-- Ele quer mudar um playbook da casa. Nesse caso, vá direto à seção "Editar".
+## When to use
 
-## Roteiro
+- The consultant asked to create, build or write a playbook.
+- They want to turn work already done into a repeatable method.
+- They want to change one of the firm's playbooks. In that case, go straight to "Edit".
 
-1. **Confira a biblioteca.** Chame `beasybox_list_playbooks`. Se já existir um playbook para o
-   mesmo tipo de entrega, mostre-o e pergunte se é para editar esse ou criar outro.
-2. **Entreviste o consultor, uma pergunta por vez.**
-   - O que esse método entrega, no fim, e para que tipo de cliente.
-   - Em quantos dias o ciclo inteiro acontece (de 1 a 90).
-   - Em que etapas o trabalho se divide, na ordem, e quanto tempo cada uma leva.
-   - O que cada etapa produz (o output) e o checklist de cada uma.
-   - Como ele sabe que a entrega está boa (critérios de aceite) e onde as pessoas erram (erros
-     comuns).
-   - Se ele partir de um documento ou de um trabalho feito para um cliente, extraia o método e
-     tire o caso.
-3. **Monte o rascunho.**
-   - **Nome:** o tipo de entrega, nunca o cliente.
-   - **Área:** a área da consultoria (Marketing, Finanças, Operações…), não o setor do cliente.
-   - **Etapas:** `start_day` e `end_day` contados do dia 1 do ciclo. Nenhuma termina depois de
-     `cycle_days`, e as etapas podem se sobrepor. Cada uma leva briefing (o que fazer), outputs
-     (o que entrega), subtarefas (o checklist) e, quando o consultor descrever, o método: técnica,
-     passos, "pronto quando" e "onde trava".
-   - **Metodologia:** as sete seções — objetivo, público, princípios, fases, técnicas, papéis e
-     sinais. Escreva só as que a conversa sustenta e deixe as outras vazias.
-   - **Briefing, aceite e erros comuns:** curtos e verificáveis.
-   - **Entrega final** (`skill_md`): como a casa faz esta entrega — formato, estrutura, tom e o
-     que nunca pode faltar —, em markdown, com seções `## `, em até 6000 caracteres. Este texto
-     entra no briefing de toda tarefa feita com o playbook.
-4. **Mostre o rascunho inteiro e espere o sim.** Mostre as etapas numa tabela (dias, nome,
-   output) e depois o resto. Ajuste o que o consultor pedir.
-5. **Com o sim, grave.** Chame `beasybox_create_playbook`. Cada chamada cria um playbook novo:
-   não repita para "corrigir". Para corrigir, use `beasybox_update_playbook`.
-6. **Entregue o link e ofereça o próximo passo.** Passe ao consultor a `url` e pergunte se ele
-   quer aplicar o playbook a um cliente (`iniciar-projeto`). O exemplo fictício da Entrega final
-   é gerado pelo botão na tela do playbook, e não por aqui.
+## Script
 
-## Editar
+1. **Check the library.** Call `beasybox_list_playbooks`. If there is already a playbook for the
+   same type of deliverable, show it and ask whether to edit that one or create another.
+2. **Interview the consultant, one question at a time.**
+   - What this method delivers in the end, and for what kind of client.
+   - How many days the whole cycle takes (1 to 90).
+   - Which stages the work is divided into, in order, and how long each takes.
+   - What each stage produces (the output) and each one's checklist.
+   - How they know the deliverable is good (acceptance criteria) and where people get it wrong
+     (common mistakes).
+   - If they start from a document or from work done for a client, extract the method and remove
+     the case.
+3. **Build the draft.**
+   - **Name:** the type of deliverable, never the client.
+   - **Area:** the consulting area (Marketing, Finance, Operations…), not the client's sector.
+   - **Stages:** `start_day` and `end_day` counted from day 1 of the cycle. None ends after
+     `cycle_days`, and stages may overlap. Each one carries a briefing (what to do), outputs
+     (what it delivers), subtasks (the checklist) and, when the consultant describes it, the
+     method: technique, steps, "done when" and "where it gets stuck".
+   - **Methodology:** the seven sections — objective, audience, principles, phases, techniques,
+     roles and signals. Write only the ones the conversation supports and leave the others empty.
+   - **Briefing, acceptance and common mistakes:** short and verifiable.
+   - **Final deliverable** (`skill_md`): how the firm makes this deliverable — format, structure,
+     tone and what must never be missing —, in markdown, with `## ` sections, up to 6000
+     characters. This text goes into the briefing of every task done with the playbook.
+4. **Show the whole draft and wait for the yes.** Show the stages in a table (days, name,
+   output) and then the rest. Adjust whatever the consultant asks.
+5. **With the yes, save.** Call `beasybox_create_playbook`. Each call creates a new playbook: do
+   not repeat it to "fix" something. To fix, use `beasybox_update_playbook`.
+6. **Hand over the link and offer the next step.** Give the consultant the `url` and ask whether
+   they want to apply the playbook to a client (`iniciar-projeto`). The fictional example of the
+   Final deliverable is generated by the button on the playbook screen, not from here.
 
-1. Leia o playbook com `beasybox_get_playbook`.
-2. Se `origin` for `base`, o playbook é da Beasybox e não se edita pelo conector. Diga ao
-   consultor que, para mudar, ele cria uma cópia da casa na tela de Playbooks. A cópia pode ser
-   editada por aqui depois.
-3. Mostre o que vai mudar e espere o sim.
-4. Chame `beasybox_update_playbook` só com os campos que mudam.
-   - Em `methodology`, mande só as seções alteradas.
-   - Em `stages`, mande a lista **inteira**, na ordem: a etapa que não vier é apagada. A etapa
-     que mantém o nome conserva o documento de exemplo que tiver na tela.
-5. Cada edição sobe a versão do playbook. As entregas já criadas com ele não mudam.
+## Edit
+
+1. Read the playbook with `beasybox_get_playbook`.
+2. If `origin` is `base`, the playbook belongs to Beasybox and cannot be edited through the
+   connector. Tell the consultant that, to change it, they create a firm copy on the Playbooks
+   screen. The copy can be edited from here afterwards.
+3. Show what will change and wait for the yes.
+4. Call `beasybox_update_playbook` with only the fields that change.
+   - In `methodology`, send only the changed sections.
+   - In `stages`, send the **whole** list, in order: a stage that is left out is deleted. A stage
+     that keeps its name keeps the example document it has on screen.
+5. Each edit bumps the playbook version. Deliverables already created with it do not change.

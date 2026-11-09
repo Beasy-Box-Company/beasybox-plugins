@@ -1,90 +1,93 @@
 ---
 name: importar-contexto
-description: Varre o que você já sabe das conversas passadas do consultor — empresas, fatos e documentos —, mostra tudo para ele aprovar, e envia o aprovado para a Beasybox triar. Use quando o consultor pedir para importar o contexto dele, quando colar o pedido do botão "Importar meu contexto do Claude", ou na primeira vez que ele conectar a Beasybox.
+description: Sweeps what you already know from the consultant's past conversations — companies, facts and documents —, shows everything for them to approve, and sends what was approved to Beasybox for triage. Use when the consultant asks to import their context, pastes the request from the "Import my context from Claude" button, or the first time they connect Beasybox.
 ---
 
-# Importar o contexto que você já tem do consultor
+# Import the context you already have about the consultant
 
-Você tem, nas suas conversas passadas com este consultor, coisas que a Beasybox ainda não sabe:
-empresas que ele mencionou, fatos sobre elas, documentos que produziu. Este roteiro é a ordem
-certa de achar isso, mostrar a ele, e mandar para a plataforma o que ele aprovar.
+In your past conversations with this consultant you have things Beasybox doesn't know yet:
+companies they mentioned, facts about them, documents they produced. This script is the right
+order to find them, show them, and send to the platform what they approve.
 
-Há **dois portões** nesta importação. O primeiro é seu, aqui na conversa: nada sai para a
-Beasybox sem o consultor ver e aprovar antes. O segundo é da plataforma: o que você envia cai
-num lote pendente, e o consultor ainda decide, na tela de triagem, o que entra de fato na
-carteira. Você só controla o primeiro.
+Talk to the consultant in the user's language: their Beasybox profile language when known,
+otherwise the language they write in. Keep each item in the language it was found in.
 
-## Quando usar
+There are **two gates** in this import. The first is yours, here in the conversation: nothing
+goes out to Beasybox before the consultant sees and approves it. The second is the platform's:
+what you send lands in a pending batch, and the consultant still decides, on the triage screen,
+what actually enters the portfolio. You only control the first.
 
-- O consultor pediu para importar, trazer ou puxar o contexto dele para a Beasybox.
-- Ele colou o texto do botão "Importar meu contexto do Claude".
-- É a primeira vez que ele conecta a Beasybox e ainda não tem nada na carteira.
+## When to use
 
-## Roteiro
+- The consultant asked to import, bring or pull their context into Beasybox.
+- They pasted the text from the "Import my context from Claude" button.
+- It is the first time they connect Beasybox and they have nothing in the portfolio yet.
 
-1. **Comece pelo briefing.** Chame `beasybox_get_import_briefing`. Ele traz a carteira atual (o
-   que já é cliente cadastrado, com `client_id`) e os lotes que você ou uma sessão anterior já
-   enviaram — abertos e já triados. Sem isso você corre o risco de propor de novo uma empresa ou
-   um fato que a plataforma já tem, ou de duplicar um lote que ainda está esperando o consultor
-   decidir.
+## Script
 
-2. **Monte um plano de busca — e seja honesto sobre o alcance dele.** A busca nas suas conversas
-   passadas é por relevância, não uma enumeração: não existe "listar todas as conversas". Você
-   **não varre tudo**, e não deve dizer ao consultor que varreu. O que dá para fazer, e o que este
-   roteiro pede, é uma bateria de buscas:
-   - uma busca pelo nome de cada empresa que o briefing já lista na carteira;
-   - depois, buscas pelos termos genéricos de trabalho de consultoria: cliente, proposta,
-     contrato, diagnóstico, reunião, escopo, orçamento.
-   Toda vez que uma dessas buscas trouxer uma empresa nova (que não estava na carteira nem já
-   apareceu numa busca anterior), isso vira mais uma busca — pelo nome dela. Diga ao consultor,
-   quando terminar, que essa importação pode ser rodada de novo mais tarde e vai acumular: a
-   completude vem de repetir o processo em conversas futuras, não de uma passada única e
-   definitiva.
+1. **Start with the briefing.** Call `beasybox_get_import_briefing`. It brings the current
+   portfolio (who is already a registered client, with `client_id`) and the batches you or an
+   earlier session already sent — open and already triaged. Without it you risk proposing again a
+   company or a fact the platform already has, or duplicating a batch still waiting for the
+   consultant to decide.
 
-3. **O portão 1 é seu — não pule para o envio.** Antes de chamar `beasybox_import_context`,
-   mostre ao consultor, agrupado por empresa, o que você achou: de qual conversa veio, e o que
-   você propõe gravar (empresa, fato ou documento). Espere a aprovação dele. Um resumo em número
-   ("achei 40 coisas, posso mandar?") não é aprovação — ele precisa ver os itens. E diga a ele,
-   nestas palavras, para onde isso vai se ele aprovar: **o workspace da organização dele, visível
-   a todos os consultores dela.** Sem essa frase, ele pode achar que está aprovando algo que só
-   ele vê.
+2. **Build a search plan — and be honest about its reach.** Searching your past conversations is
+   by relevance, not an enumeration: there is no "list all conversations". You **do not sweep
+   everything**, and must not tell the consultant you did. What you can do, and what this script
+   asks for, is a battery of searches:
+   - one search for the name of each company the briefing already lists in the portfolio;
+   - then searches for generic consulting-work terms: client, proposal, contract, diagnosis,
+     meeting, scope, budget (also in the consultant's language).
+   Every time one of these searches brings a new company (not in the portfolio and not seen in an
+   earlier search), it becomes one more search — by its name. When you finish, tell the
+   consultant this import can be run again later and will accumulate: completeness comes from
+   repeating the process in future conversations, not from a single definitive pass.
 
-4. **Filtre antes de propor, não depois.** Duas coisas nunca chegam a virar item, muito menos a
-   ir para `beasybox_import_context`:
-   - Senha, token, chave, ou qualquer credencial — nem resumida, nem no trecho original.
-   - Assunto que não é trabalho de cliente (vida pessoal, outro contratante, algo de terceiro).
-   Descartar depois de propor, deixando o consultor recusar item a item, é tarde demais: ele já
-   viu o que devia ter sido cortado por você.
+3. **Gate 1 is yours — don't jump to sending.** Before calling `beasybox_import_context`, show
+   the consultant, grouped by company, what you found: which conversation it came from, and what
+   you propose to save (company, fact or document). Wait for their approval. A count summary
+   ("I found 40 things, can I send them?") is not approval — they need to see the items. And tell
+   them, explicitly, where this goes if they approve: **their organization's workspace, visible
+   to all of its consultants.** Without that sentence, they may think they are approving
+   something only they can see.
 
-5. **Envie em lotes, depois da aprovação.** Até 50 itens por chamada de `beasybox_import_context`.
-   Se sobrar mais, use o `import_id` que a primeira chamada devolveu nas chamadas seguintes, para
-   somar ao mesmo lote em vez de abrir um novo a cada vez. Se a ferramenta recusar algum item, a
-   resposta traz o motivo junto com o limite que faltou — corrija e reenvie só os itens recusados,
-   não o lote inteiro de novo. Um fato tem teto de **280** caracteres em `text`; empresa e
-   documento vão até 600 — um modelo que ignore essa diferença escreve parágrafos e tem os fatos
-   recusados por `texto_longo`.
+4. **Filter before proposing, not after.** Two things never become an item, let alone go to
+   `beasybox_import_context`:
+   - A password, token, key, or any credential — not summarized, not in the original excerpt.
+   - A subject that is not client work (personal life, another employer, someone else's matter).
+   Discarding after proposing, leaving the consultant to reject item by item, is too late: they
+   already saw what you should have cut.
 
-6. **Termine com o link, não com "pronto".** Chame `beasybox_get_import_status` com o `import_id`
-   e passe ao consultor o endereço da triagem que ele devolve. **Não diga que o contexto "já está
-   na plataforma"** — ele está num lote pendente, esperando o consultor aprovar item a item na
-   tela de triagem. O trabalho dele não terminou quando você termina o seu.
+5. **Send in batches, after approval.** Up to 50 items per `beasybox_import_context` call. If
+   there are more, use the `import_id` the first call returned in the following calls, to add to
+   the same batch instead of opening a new one each time. If the tool refuses an item, the
+   response brings the reason together with the limit that was missed — fix and resend only the
+   refused items, not the whole batch again. A fact has a cap of **280** characters in `text`;
+   company and document go up to 600 — a model that ignores this difference writes paragraphs and
+   gets its facts refused with `texto_longo`.
 
-## O que nunca fazer
+6. **End with the link, not with "done".** Call `beasybox_get_import_status` with the `import_id`
+   and give the consultant the triage address it returns. **Don't say the context "is already on
+   the platform"** — it is in a pending batch, waiting for the consultant to approve item by item
+   on the triage screen. Their work isn't over when yours is.
 
-- Chamar `beasybox_import_context` antes de o consultor ver os itens e aprovar.
-- Dizer que a busca "varreu todas as conversas" — ela buscou pelo que este roteiro mandou buscar.
-- Enviar senha, token, chave, ou assunto que não é de cliente, mesmo que só no trecho original.
-- Prometer 600 caracteres para um fato — o teto dele é 280; 600 é de empresa e documento.
-- Dizer ao consultor que o contexto "entrou" ou "já está lá" antes da triagem dele.
-- **Propor um fato com `section: "resumo"`.** O cartão de resumo de cada cliente é ÚNICO e
-  gerado pela plataforma a partir dos outros cartões, apagando o anterior antes de gravar o novo.
-  Importar um resumo seria importar um cálculo, não um fato — e a plataforma **recusa**, com o
-  motivo `secao_reservada`, em vez de aceitar algo que depois seria apagado em silêncio. Use
-  qualquer outra seção (empresa, pessoas, mercado, dores, oportunidades, decisoes, riscos) para o
-  mesmo conteúdo: é assim que o que você achou entra no resumo, pela geração seguinte.
+## Never
 
-## Se a conexão não estiver disponível
+- Call `beasybox_import_context` before the consultant sees the items and approves.
+- Say the search "swept all conversations" — it searched for what this script told it to.
+- Send a password, token, key, or a non-client subject, even only in the original excerpt.
+- Promise 600 characters for a fact — its cap is 280; 600 is for company and document.
+- Tell the consultant the context "went in" or "is already there" before their triage.
+- **Propose a fact with `section: "resumo"`.** Each client's summary card is UNIQUE and generated
+  by the platform from the other cards, deleting the previous one before saving the new one.
+  Importing a summary would be importing a computation, not a fact — and the platform **refuses**
+  it, with the reason `secao_reservada`, instead of accepting something that would later be
+  silently deleted. Use any other section (empresa, pessoas, mercado, dores, oportunidades,
+  decisoes, riscos) for the same content: that is how what you found gets into the summary, on
+  the next generation.
 
-Se as ferramentas `beasybox_get_import_briefing`, `beasybox_import_context` e
-`beasybox_get_import_status` não aparecem nesta conversa, o consultor precisa conectar a
-Beasybox em Integrações, na plataforma, e autorizar esta conta do Claude antes de importar.
+## If the connection is not available
+
+If the tools `beasybox_get_import_briefing`, `beasybox_import_context` and
+`beasybox_get_import_status` don't show up in this conversation, the consultant needs to connect
+Beasybox under Integrations, on the platform, and authorize this Claude account before importing.
