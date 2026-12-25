@@ -6,7 +6,7 @@ description: Starts a Beasybox project end to end — picks or registers the cli
 # Start a project in Beasybox
 
 In Beasybox, a project is a **deliverable** for a client, created from a **playbook**. Each
-playbook stage becomes a task, with dates counted backwards from the deadline. This script joins
+playbook stage becomes a task, with dates counted from the day the project starts or backwards from the day it ends. This script joins
 the three pieces. Nothing is saved without the consultant's yes.
 
 Answer in the user's language: their Beasybox profile language when known, otherwise the
@@ -28,20 +28,30 @@ language they write in.
    - If none fits, follow the `criar-playbook` script and come back here with the `playbook_id`.
    - Beasybox's own playbooks (`origem: base`) can be applied normally. They just can't be
      edited from here.
-3. **The deadline.** Ask the consultant for the delivery date. The date is **always** theirs: do
-   not suggest a computed one, do not use today plus the cycle, do not make one up. If they say
-   "three weeks from now", convert it to `YYYY-MM-DD` and confirm the date with them.
+3. **The date.** Ask the consultant for ONE date: the day the project **starts** (`comeca_em`) or
+   the day it **ends** (`due_date`). The date is **always** theirs: do not suggest a computed one,
+   do not use today plus the cycle, do not make one up. If they say "three weeks from now",
+   convert it to `YYYY-MM-DD` and confirm the date with them. Never send both. In a workspace without the new schedule, `comeca_em` is turned into the end date the playbook gives from that start (calendar days) and the response shows the end: tell the consultant that date.
 4. **The name.** Propose `<playbook> · <client>` and let the consultant change it.
 5. **Show the deliverable and wait for the yes.**
-   - Show the client, the playbook, the deadline and the name.
+   - Show the client, the playbook, the start or end date and the name.
    - Show the list of tasks that will be created: one per stage, each with its approximate period
      within the cycle.
    - If the playbook cycle does not fit before the deadline (for example, a 30-day cycle and a
      deadline 10 days away), warn them: the first tasks will be created with dates in the past.
+     Starting from a start date there is no such problem: the end is what the cycle gives.
 6. **With the yes, apply.** Call `beasybox_apply_playbook` with `client_id`, `playbook_id`,
-   `due_date` and `name`. Each call creates a new deliverable: do not repeat it.
+   `comeca_em` or `due_date` (one of them) and `name`. Each call creates a new project: do not
+   repeat it.
 7. **Hand over and offer the next step.**
    - Give the consultant the deliverable's `url` and the list of tasks with their dates.
-   - The tasks are created as a proposal: the consultant confirms them on screen.
+   - Read `proposta_da_ia` in the response and say what happened:
+     - `true`: the project is a **proposal**. The client does not see it, and only the consultant
+       confirms it on screen, with "Confirmar cronograma", and then publishes it.
+     - `false` (a workspace without the new schedule): the project and its tasks were created as
+       always, and the tasks wait for the consultant's confirmation on the project page. There is
+       no "Confirmar cronograma" and no publishing there; do not mention them.
+   - To link tasks of the project afterwards, use `beasybox_add_dependency` and
+     `beasybox_remove_dependency`.
    - To start the work, offer the `executar-tarefa` script on the first task, with its
      `task_id`.
