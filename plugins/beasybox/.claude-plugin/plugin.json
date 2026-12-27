@@ -1,7 +1,7 @@
 {
   "name": "beasybox",
   "description": "Beasybox connector plus the scripts for working on a consultant's task: read the whole context, produce the deliverable, hand it back to the platform and move the task to review.",
-  "version": "1.7100.0",
+  "version": "1.7269.0",
   "author": {
     "name": "Beasybox"
   },
