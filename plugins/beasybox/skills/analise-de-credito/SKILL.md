@@ -17,7 +17,7 @@ otherwise the language they write in. The example questions below are to be said
 language.
 
 Two "yes" answers are mandatory, and the server enforces them: to **start when it will charge
-credit** and to **complete**. A third one, to **create the deliverable**. Without the yes, the
+credit** and to **complete**. A third one, to **create the project**. Without the yes, the
 tool refuses.
 
 ## When to use
@@ -90,16 +90,16 @@ tool refuses.
    for the AI reading; if the narrative is not out yet, the analysis completes without it and the
    PDF says so). Hand over **all three**: the one-sentence summary (`resumo`), the report `link`
    on the platform and the `pdf_download_url` (downloads without login, valid for 7 days).
-8. **The deliverable, with the yes.** Ask whether they want to create the diagnosis deliverable
+8. **The project, with the yes.** Ask whether they want to create the diagnosis project
    for the client. With the yes: `beasybox_list_playbooks`, offer the financial ones first, ask
-   for the deadline (always theirs), and call `beasybox_apply_playbook` with
-   `credit_analysis_id` and `confirmado_pela_pessoa: true`. Hand back the deliverable link.
+   when the project starts (`comeca_em`) or ends (`due_date`), one of them and always theirs, and call
+   `beasybox_apply_playbook` with `credit_analysis_id` and `confirmado_pela_pessoa: true`. Hand back the project link.
 
 ## Never
 
 - **Make up or "estimate" a balance-sheet value.** A missing line is a question for the
   consultant, not a guess.
-- **Start a charged analysis, complete it or create the deliverable without the yes** said in
+- **Start a charged analysis, complete it or create the project without the yes** said in
   the conversation.
 - **Go on with papers the consultant did not confirm** ("are these the ones?") or from another
   client.

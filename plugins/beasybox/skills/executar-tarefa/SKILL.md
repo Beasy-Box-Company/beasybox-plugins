@@ -24,7 +24,7 @@ otherwise the language they write in.
    client, stage or deadline. If there is more than one candidate, ask before going on.
 2. **Read the whole case.** Call `beasybox_get_context_pack` with the id. The pack brings the task
    (status, priority, assignee, briefing, notes), the subtasks, the linked documents, the client,
-   the recent meetings, the deliverable, the playbook and the history. Read everything before
+   the recent meetings, the project, the playbook and the history. Read everything before
    writing anything: the request is in the section on what you need to produce; the acceptance
    criteria and the common mistakes are in the playbook.
 3. **Read the documents that matter.** The task documents section says, line by line, whether a

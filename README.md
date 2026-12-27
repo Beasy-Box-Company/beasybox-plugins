@@ -7,4 +7,4 @@ Publicado automaticamente pelo CI de `consultores-beasybox` — não edite à m�
 /plugin install beasybox@beasybox-plugins
 ```
 
-Versão atual: 1.6967.0 (consultores-beasybox f3b44df).
+Versão atual: 1.7100.0 (consultores-beasybox a9dd03e).

@@ -6,7 +6,7 @@ description: Builds a Beasybox playbook with the consultant — the method of a 
 # Build a playbook in Beasybox
 
 A playbook is the **method** of a type of deliverable, such as "Commercial diagnosis" or "Brand
-strategy". It applies to many clients, and each application becomes a deliverable with one task
+strategy". It applies to many clients, and each application becomes a project with one task
 per stage. The rule for everything you write is this: **the document is a case; the playbook is
 the method.** Nothing from a specific client goes into the playbook: no name, no number, no
 person.
@@ -66,4 +66,4 @@ uses for it.
    - In `methodology`, send only the changed sections.
    - In `stages`, send the **whole** list, in order: a stage that is left out is deleted. A stage
      that keeps its name keeps the example document it has on screen.
-5. Each edit bumps the playbook version. Deliverables already created with it do not change.
+5. Each edit bumps the playbook version. Projects already created with it do not change.
